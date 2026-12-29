@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rejoins-moi sur Cran</title>
+<meta name="description" content="L’appli de muscu qui prépare tes séances. Touche le lien pour t’entraîner avec tes potes.">
+<meta property="og:title" content="Rejoins-moi sur Cran">
+<meta property="og:description" content="On s’entraîne ensemble. Touche pour rejoindre.">
+<meta property="og:image" content="https://cranfit.github.io/apercu.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#121214">
+<link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png">
+<style>
+@font-face{font-family:Titre;src:url(titre.ttf);font-display:block}
+*{box-sizing:border-box;margin:0}
+html{background:#121214;-webkit-text-size-adjust:100%}
+body{min-height:100svh;color:#F5F2EA;font:17px/1.45 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:flex-end;
+padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px);
+background:linear-gradient(#12121400 18%,#121214d9 48%,#121214 64%),url(fond.webp) 58% -13svh/auto 122svh no-repeat #121214}
+main{width:100%;max-width:440px;margin:0 auto}
+h1{font:800 64px/.92 Titre,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.5px}
+.phrase{margin:12px 0 22px;color:#d8d4ca}
+.code{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;color:#A3A19B}
+.code b{font:800 34px/1 Titre,Impact,sans-serif;letter-spacing:2px;color:#F5F2EA;user-select:all;-webkit-user-select:all}
+ol{list-style:none;padding:0;display:grid;gap:12px}
+a.b{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:650;font-size:19px;color:#F5F2EA;background:#242428}
+a.b.p{background:#F5F2EA;color:#121214}
+a.b span{font:800 30px/1 Titre,Impact,sans-serif;color:#FF5C4D;min-width:18px}
+a.b.p span{color:#C8102E}
+.note{margin-top:16px;font-size:15px;color:#A3A19B;min-height:1.45em}
+.note.dit{color:#FFBE4D}
+a:focus-visible{outline:3px solid #FFBE4D;outline-offset:3px}
+[hidden]{display:none!important}
+@media(min-width:700px){body{background-position:0 0,50% -13svh}}
+@media(max-height:620px){h1{font-size:48px}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="titre">Viens t’entraîner</h1>
+<p class="phrase" id="phrase">Cran prépare tes séances et ajuste tes charges, série après série.</p>
+<p class="code" id="ligne" hidden>Ton code <b id="code"></b></p>
+<ol>
+<li><a class="b p" id="installer" href="https://testflight.apple.com/join/HY94xvjX"><span id="un" hidden>1</span>Installer Cran</a></li>
+<li id="deux" hidden><a class="b" id="ouvrir" href="#"><span>2</span><em id="mot" style="font-style:normal">Rejoindre le groupe</em></a></li>
+</ol>
+<p class="note" id="note" role="status">Gratuit, sur iPhone.</p>
+</main>
+<script>
+// Le code est après le « # » : le navigateur ne l'envoie à aucun serveur. Rien n'est enregistré, aucun traceur.
+const $ = (i) => document.getElementById(i), ou = decodeURIComponent(location.hash);
+const groupe = /rejoindre=([A-Za-z0-9]{4}-?[A-Za-z0-9]{4})(?![A-Za-z0-9-])/.exec(ou), duo = /duo=([A-Za-z0-9]{3}-?[A-Za-z0-9]{3})(?![A-Za-z0-9-])/.exec(ou);
+const iphone = /iPhone|iPod/.test(navigator.userAgent);
+if (groupe || duo) {
+  const code = (groupe || duo)[1].toUpperCase();
+  $('titre').textContent = groupe ? 'Ta bande t’attend' : 'Séance à\u00a0deux';
+  $('phrase').textContent = groupe ? 'Un pote t’invite dans son groupe sur Cran, l’appli de muscu.' : 'Un pote t’attend pour faire sa séance avec toi.';
+  $('mot').textContent = groupe ? 'Rejoindre le groupe' : 'Rejoindre la séance';
+  $('code').textContent = code;
+  $('ouvrir').href = 'cran://' + (groupe ? 'rejoindre=' : 'duo=') + code;
+  for (const i of ['ligne', 'deux', 'un']) $(i).hidden = false;
+  $('note').textContent = 'Une fois installée, reviens ici et touche 2. Tu as déjà Cran\u00a0? Touche 2 directement.';
+  $('ouvrir').addEventListener('click', () => setTimeout(() => {
+    if (document.visibilityState !== 'visible') return;
+    $('note').textContent = 'Rien ne s’ouvre\u00a0? Installe d’abord Cran avec 1, puis retouche 2.';
+    $('note').className = 'note dit';
+  }, 2500));
+}
+if (!iphone) { $('note').textContent = 'Cran marche seulement sur iPhone\u00a0: ouvre ce lien depuis ton iPhone.'; }
+</script>
+</body>
+</html>
