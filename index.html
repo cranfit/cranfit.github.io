@@ -30,7 +30,8 @@ a.b{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 18px;b
 a.b.p{background:#F5F2EA;color:#121214}
 a.b span{font:800 30px/1 Titre,Impact,sans-serif;color:#FF5C4D;min-width:18px}
 a.b.p span{color:#C8102E}
-a.b small{display:block;margin-top:2px;font-size:14px;font-weight:450;line-height:1.3;color:#55524c}
+a.b small{display:block;margin-top:2px;font-size:14px;font-weight:450;line-height:1.3;color:#A3A19B}
+a.b.p small{color:#55524c}
 .note{margin-top:16px;font-size:15px;color:#A3A19B;min-height:1.45em}
 .note.dit{color:#FFBE4D}
 a:focus-visible{outline:3px solid #FFBE4D;outline-offset:3px}
@@ -47,12 +48,13 @@ a:focus-visible{outline:3px solid #FFBE4D;outline-offset:3px}
 <ol>
 <li><a class="b p" id="testflight" href="https://apps.apple.com/app/testflight/id899247664"><span>1</span><div>Installer TestFlight<small>Obligatoire pour avoir Cran, et gratuit.</small></div></a></li>
 <li><a class="b" id="installer" href="https://testflight.apple.com/join/HY94xvjX"><span>2</span>Installer Cran</a></li>
-<li id="trois" hidden><a class="b" id="ouvrir" href="#"><span>3</span><em id="mot" style="font-style:normal">Rejoindre le groupe</em></a></li>
+<li id="trois"><a class="b" id="ouvrir" href="cran://rejoindre=PKET-TXQN"><span>3</span><div><em id="mot" style="font-style:normal">Ouvrir Cran</em><small id="petit">Tu arrives directement dans notre groupe (18 ans ou plus).</small></div></a></li>
 </ol>
-<p class="note" id="note" role="status">Reviens ici après l’étape 1. Tu as déjà TestFlight ? Touche 2 directement.</p>
+<p class="note" id="note" role="status">Reviens ici après chaque étape. Tu as déjà Cran ? Touche 3 directement.</p>
 </main>
 <script>
-// Le code est après le « # » : le navigateur ne l'envoie à aucun serveur. Rien n'est enregistré, aucun traceur.
+// Sans rien après le « # » : l’étape 3 mène au groupe des testeurs (son code n’expire pas).
+// Le code d’un autre groupe est après le « # » : le navigateur ne l'envoie à aucun serveur. Rien n'est enregistré, aucun traceur.
 const $ = (i) => document.getElementById(i), ou = decodeURIComponent(location.hash);
 const groupe = /rejoindre=([A-Za-z0-9]{4}-?[A-Za-z0-9]{4})(?![A-Za-z0-9-])/.exec(ou), duo = /duo=([A-Za-z0-9]{3}-?[A-Za-z0-9]{3})(?![A-Za-z0-9-])/.exec(ou);
 const iphone = /iPhone|iPod/.test(navigator.userAgent);
@@ -61,16 +63,16 @@ if (groupe || duo) {
   $('titre').textContent = groupe ? 'Ta bande t’attend' : 'Séance à\u00a0deux';
   $('phrase').textContent = groupe ? 'Un pote t’invite dans son groupe sur Cran, l’appli de muscu.' : 'Un pote t’attend pour faire sa séance avec toi.';
   $('mot').textContent = groupe ? 'Rejoindre le groupe' : 'Rejoindre la séance';
+  $('petit').hidden = true;
   $('code').textContent = code;
   $('ouvrir').href = 'cran://' + (groupe ? 'rejoindre=' : 'duo=') + code;
-  for (const i of ['ligne', 'trois']) $(i).hidden = false;
-  $('note').textContent = 'Reviens ici après chaque étape. Tu as déjà Cran\u00a0? Touche 3 directement.';
-  $('ouvrir').addEventListener('click', () => setTimeout(() => {
-    if (document.visibilityState !== 'visible') return;
-    $('note').textContent = 'Rien ne s’ouvre\u00a0? Installe d’abord Cran avec 1 et 2, puis retouche 3.';
-    $('note').className = 'note dit';
-  }, 2500));
+  $('ligne').hidden = false;
 }
+$('ouvrir').addEventListener('click', () => setTimeout(() => {
+  if (document.visibilityState !== 'visible') return;
+  $('note').textContent = 'Rien ne s’ouvre\u00a0? Installe d’abord Cran avec 1 et 2, puis retouche 3.';
+  $('note').className = 'note dit';
+}, 2500));
 if (!iphone) { $('note').textContent = 'Cran marche seulement sur iPhone\u00a0: ouvre ce lien depuis ton iPhone.'; }
 </script>
 </body>
